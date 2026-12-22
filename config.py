@@ -10,16 +10,16 @@ log_level = logging.INFO
 log_format = "%(asctime)s %(levelname)s %(name)s: %(message)s"
 
 ### Server
-listening_port = 81
+listening_port = 80
 
 ########################################################################
 # Cost Information
 #
 # This is used to produce the actual cost during a run. My kiln has three
 # elements that when my switches are set to high, consume 9460 watts.
-kwh_rate = 0.1319  # cost per kilowatt hour per currency_type to calculate cost to run job
+kwh_rate = 0.2132  # cost per kilowatt hour per currency_type to calculate cost to run job
 kw_elements = 9.460  # if the kiln elements are on, the wattage in kilowatts
-currency_type = "$"  # Currency Symbol to show when calculating cost to run job
+currency_type = "€"  # Currency Symbol to show when calculating cost to run job
 
 ########################################################################
 #
@@ -82,11 +82,11 @@ currency_type = "$"  # Currency Symbol to show when calculating cost to run job
 try:
     import board
 
-    spi_sclk = board.D17  # spi clock
-    spi_miso = board.D27  # spi Microcomputer In Serial Out
-    spi_cs = board.D22  # spi Chip Select
-    spi_mosi = board.D10  # spi Microcomputer Out Serial In (not connected)
-    gpio_heat = board.D23  # output that controls relay
+    spi_sclk = board.D10  # spi clock
+    spi_miso = board.D17  # spi Microcomputer In Serial Out
+    spi_cs = board.D27  # spi Chip Select
+    spi_mosi = board.D22  # spi Microcomputer Out Serial In (not connected)
+    gpio_heat = board.D26  # output that controls relay
     gpio_heat_invert = False  # invert the output state
 except (NotImplementedError, AttributeError):
     print("not running on blinka recognized board, probably a simulation")
@@ -97,8 +97,8 @@ except (NotImplementedError, AttributeError):
 # There are only two breakoutboards supported.
 #   max31855 - only supports type K thermocouples
 #   max31856 - supports many thermocouples
-max31855 = 1
-max31856 = 0
+max31855 = 0
+max31856 = 1
 # uncomment these two lines if using MAX-31856
 import adafruit_max31856
 
@@ -139,15 +139,15 @@ sensor_time_wait = 2
 # well with the simulated oven. You must tune them to work well with
 # your specific kiln. Note that the integral pid_ki is
 # inverted so that a smaller number means more integral action.
-pid_kp = 4.112
-pid_ki = 32.972
-pid_kd = 139.384
+pid_kp = 4.108      #4.112
+pid_ki = 43.44      #32.972
+pid_kd = 183.352    #139.384
 
 
 ########################################################################
 #
 #   Simulation parameters
-simulate = True
+simulate = False
 sim_t_env = 65  # deg
 sim_c_heat = 500.0  # J/K  heat capacity of heat element
 sim_c_oven = 5000.0  # J/K  heat capacity of oven
@@ -173,7 +173,7 @@ sim_speedup_factor = 1
 # are written in the display scale above and converted to celsius
 # internally. all values sent to clients via the api, websockets, or
 # logging are converted back to the display scale.
-temp_scale = "f"  # c = Celsius | f = Fahrenheit - Unit to display
+temp_scale = "c"  # c = Celsius | f = Fahrenheit - Unit to display
 time_scale_slope = "h"  # s = Seconds | m = Minutes | h = Hours - Slope displayed in temp_scale per time_scale_slope
 time_scale_profile = (
     "m"  # s = Seconds | m = Minutes | h = Hours - Enter and view target time in time_scale_profile
@@ -227,7 +227,7 @@ pid_control_window = 10  # degrees
 # If you put your thermocouple in ice water and it reads 36F, you can
 # set set this offset to -4 to compensate.  This probably means you have a
 # cheap thermocouple.  Invest in a better thermocouple.
-thermocouple_offset = 0
+thermocouple_offset = -13
 
 # number of samples of temperature to take over each duty cycle.
 # The larger the number, the more load on the board. K type
@@ -236,7 +236,7 @@ thermocouple_offset = 0
 temperature_average_samples = 10
 
 # Thermocouple AC frequency filtering - set to True if in a 50Hz locale, else leave at False for 60Hz locale
-ac_freq_50hz = False
+ac_freq_50hz = True
 
 ########################################################################
 # Emergencies - or maybe not
