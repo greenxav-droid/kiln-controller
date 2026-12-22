@@ -82,7 +82,7 @@ Download [Raspberry PI OS](https://www.raspberrypi.org/software/). Use Rasberry 
 
     $ sudo apt-get update
     $ sudo apt-get dist-upgrade
-    $ git clone https://github.com/jbruce12000/kiln-controller
+    $ git clone https://github.com/greenxav-droid/kiln-controller
     $ cd kiln-controller
     $ make install
     $ source venv/bin/activate
@@ -148,12 +148,12 @@ If you end up having to manually tune, here is a
 ### Autostart Server onBoot
 If you want the server to autostart on boot, run the following command:
 
-    $ /home/pi/kiln-controller/start-on-boot
+    $ /home/xavier/kiln-controller/start-on-boot
 
 ### Client Access
 
-Click http://127.0.0.1:8081 for local development or the IP
-of your PI and the port defined in config.py (default 8081).
+Click http://127.0.0.1:80 for local development or the IP
+of your PI and the port defined in config.py (default 80).
 
 ### Simulation
 
